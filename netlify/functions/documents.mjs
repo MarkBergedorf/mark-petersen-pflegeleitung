@@ -22,7 +22,9 @@ function authorizedAdmin(input) {
 
 async function grantFor(input) {
   if (typeof input !== 'string' || !/^[A-Za-z0-9_-]{32}$/.test(input)) return null;
-  const grant = await store().get('token/' + digest(input), { type: 'json' });
+  const key = 'token/' + digest(input);
+  const grant = await store().get(key, { type: 'json' });
+  if (grant && !validGrant(grant)) await store().delete(key);
   return validGrant(grant) ? grant : null;
 }
 
@@ -43,7 +45,11 @@ export default async function handler(request) {
   }
 
   let data;
-  try { data = await request.json(); } catch { return reply({ error: 'Ungültige Anfrage.' }, 400); }
+  try {
+    const body = await request.text();
+    if (body.length > 2048) return reply({ error: 'Anfrage zu groß.' }, 413);
+    data = JSON.parse(body);
+  } catch { return reply({ error: 'Ungültige Anfrage.' }, 400); }
   if (!data || typeof data !== 'object') return reply({ error: 'Ungültige Anfrage.' }, 400);
 
   try {
@@ -68,6 +74,7 @@ export default async function handler(request) {
         for (const entry of page.blobs) {
           const record = await tokens.get(entry.key, { type: 'json' });
           if (validGrant(record)) active.push({ id: entry.key.slice(6), ...record });
+          else if (record) await tokens.delete(entry.key);
         }
       }
       active.sort((a, b) => b.createdAt - a.createdAt);
