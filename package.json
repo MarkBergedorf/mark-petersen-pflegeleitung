@@ -5,6 +5,6 @@
     "@netlify/blobs": "11.1.13"
   },
   "scripts": {
-    "test": "node --test netlify/functions/document-core.test.mjs"
+    "test": "node --test tests/document-core.test.mjs"
   }
 }

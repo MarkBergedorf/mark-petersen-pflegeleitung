@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCipheriv, randomBytes } from 'node:crypto';
-import { MAX_AGE_MS, validGrant, fileAllowed, isAdmin, decryptDocument } from './document-core.mjs';
+import { MAX_AGE_MS, validGrant, fileAllowed, isAdmin, decryptDocument } from '../netlify/functions/document-core.mjs';
 
 test('A grant expires after exactly 14 days while other grants remain valid', () => {
   const first = { role: 'teamleitung', createdAt: 1000, expiresAt: 1000 + MAX_AGE_MS };
