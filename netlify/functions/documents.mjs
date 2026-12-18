@@ -4,7 +4,7 @@ import { DOCUMENTS, ROLES, MAX_AGE_MS, digest, isAdmin, validGrant, fileAllowed,
 
 const origin = 'https://markbergedorf.github.io';
 const documentBase = 'https://markbergedorf.github.io/mark-petersen-pflegeleitung/geschuetzt/';
-const store = () => getStore({ name: 'application-access', consistency: 'strong' });
+const store = () => getStore({ name: 'application-access', region: 'eu-central-1', consistency: 'strong' });
 
 function reply(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), { status, headers: {
