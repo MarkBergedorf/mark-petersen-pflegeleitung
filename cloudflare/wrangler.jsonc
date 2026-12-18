@@ -1,0 +1,9 @@
+{
+  "name": "mark-petersen-unterlagen",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{ "name": "APPLICATION_GRANTS", "class_name": "ApplicationGrants" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApplicationGrants"] }]
+}
