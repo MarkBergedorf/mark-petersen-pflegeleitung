@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bewerbungsunterlagen von Mark Petersen herunterladen.">
+  <title>Bewerbungsunterlagen | Mark Petersen</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    .docs-main{padding:70px 0 105px}.docs-main h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.06em;line-height:1.05}
+    .docs-main section{border-top:1px solid var(--line);padding:30px 0 45px;margin-top:45px}
+    .docs-main p,.docs-main label{font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.7;max-width:760px}
+    .docs-main label{display:block;font-weight:700;margin:25px 0 8px}
+    .docs-main input{display:block;width:min(100%,440px);padding:12px;font:inherit;border:1px solid var(--line);background:#fff}
+    .docs-main button{cursor:pointer;padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:700}
+    .docs-main button:disabled{opacity:.55;cursor:wait}.docs-list{list-style:none;padding:0;max-width:780px}
+    .docs-list li{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding:16px 0}
+    .docs-status{min-height:1.7em}@media(max-width:680px){.docs-main{padding:48px 0 75px}.docs-list li{display:block}.docs-list button{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Mark Petersen, zur Startseite"><span class="brand-mark" aria-hidden="true">MP<span class="brand-dot">.</span></span><span class="brand-name">Mark Petersen</span></a><nav aria-label="Hauptnavigation"><a href="./#profil">Profil</a><a href="./#weg">Erfahrung</a><a href="./lebenslauf.html">Lebenslauf</a><a class="nav-contact" href="./kontakt.html">Kontakt <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main class="wrap docs-main" id="inhalt">
+    <span class="section-kicker">BEWERBUNGSUNTERLAGEN</span><h1>Unterlagen herunterladen</h1>
+    <p>Hier können Sie meinen Lebenslauf frei herunterladen. Für ergänzende Nachweise teile ich Ihnen bei einer Bewerbung ein Passwort mit.</p>
+    <section aria-labelledby="lebenslauf"><h2 id="lebenslauf">Lebenslauf</h2><p>Der Lebenslauf ist frei als PDF verfügbar.</p><a class="button button-primary" href="./unterlagen/Lebenslauf_Mark_Petersen.pdf" download="Lebenslauf_Mark_Petersen.pdf">Lebenslauf herunterladen <span aria-hidden="true">↓</span></a></section>
+    <section aria-labelledby="nachweise"><h2 id="nachweise">Nachweise mit Passwort</h2><p>Das Passwort gilt 14 Tage ab seiner Erstellung. Es gibt nur die für die jeweilige Position freigegebenen Dokumente frei.</p><label for="password">Passwort aus der Bewerbung</label><input id="password" type="password" autocomplete="off" required><p><button id="open" type="button">Nachweise anzeigen</button></p><p id="status" class="docs-status" role="status" aria-live="polite"></p><ul id="documents" class="docs-list"></ul></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mark Petersen</span><span>Hamburg · Leitung in der Pflege</span><div class="footer-links"><a href="./">Startseite</a><a href="./lebenslauf.html">Lebenslauf</a><a href="./kontakt.html">Kontakt</a><a href="./datenschutz.html">Datenschutz</a><a href="./impressum.html">Impressum</a></div></div></footer>
+  <script src="./api-config.js"></script><script src="./unterlagen.js" defer></script><script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
