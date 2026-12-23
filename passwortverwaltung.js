@@ -15,7 +15,7 @@ async function call(action, extra = {}) {
 
 document.getElementById('create').addEventListener('click', async event => {
   const button = event.currentTarget;
-  if (!admin.value) { status.textContent = 'Bitte geben Sie den Verwaltungsschlüssel ein.'; return; }
+  if (!admin.value) { status.textContent = 'Bitte geben Sie den Administrationsschlüssel (APPLICATION_ADMIN_SECRET) ein.'; return; }
   result.hidden = true;
   button.disabled = true;
   status.textContent = 'Passwort wird erstellt …';
